@@ -12,7 +12,7 @@ function switchTab(type) {
         btnLogin.classList.add('active');
         btnRegister.classList.remove('active');
     } else {
-        formRegister.classList.add('active');
+        formRegister.classList.add('active');''
         formLogin.classList.remove('active');
         
         btnRegister.classList.add('active');

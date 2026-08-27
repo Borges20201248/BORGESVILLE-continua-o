@@ -1,164 +1,226 @@
 <?php
-include 'conexao.php';
-include 'funcoes.php';
+session_start();
+require_once 'conexao.php';
 
 $mensagem = "";
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cadastrar'])) {
-    $nome = $_POST['nome'];
-    $preco = str_replace(',', '.', $_POST['preco']);
-    $id_categoria = intval($_POST['id_categoria']);
-    $imagem = $_POST['imagem'];
-    $descricao = $_POST['descricao'];
-    $tags_selecionadas = isset($_POST['tags']) ? $_POST['tags'] : [];
 
-    try {
-        $pdo->beginTransaction();
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $nome = trim($_POST['nome']);
+    $categoria = trim($_POST['categoria']);
+    $preco = str_replace(',', '.', trim($_POST['preco']));
+    $descricao = trim($_POST['descricao']);
+    $quantidade = intval($_POST['quantidade_vendida']);
 
-        $sql_produto = "INSERT INTO produtos (nome, preco, imagem, descricao, id_categoria) 
-                        VALUES (:nome, :preco, :imagem, :descricao, :id_categoria)";
-        $stmt = $pdo->prepare($sql_produto);
-        $stmt->execute([
-            ':nome' => $nome,
-            ':preco' => $preco,
-            ':imagem' => $imagem,
-            ':descricao' => $descricao,
-            ':id_categoria' => $id_categoria
-        ]);
-
-        $id_produto = $pdo->lastInsertId();
-
-        if (!empty($tags_selecionadas)) {
-            $sql_tag = "INSERT INTO produto_tags (id_produto, id_tag) VALUES (:id_produto, :id_tag)";
-            $stmt_tag = $pdo->prepare($sql_tag);
-            foreach ($tags_selecionadas as $id_tag) {
-                $stmt_tag->execute([':id_produto' => $id_produto, ':id_tag' => $id_tag]);
-            }
+    if (!empty($nome) && !empty($categoria) && !empty($preco)) {
+        try {
+            $stmt = $pdo->prepare("INSERT INTO produtos (nome, categoria, preco, descricao, quantidade_vendida) VALUES (:nome, :categoria, :preco, :descricao, :quantidade)");
+            $stmt->execute([
+                'nome' => $nome,
+                'categoria' => $categoria,
+                'preco' => $preco,
+                'descricao' => $descricao,
+                'quantidade' => $quantidade
+            ]);
+            $mensagem = "Produto cadastrado com sucesso!";
+        } catch (PDOException $e) {
+            $mensagem = "Erro ao cadastrar: " . $e->getMessage();
         }
-
-        $pdo->commit();
-        $mensagem = "<div style='color: #0f5132; background-color: #d1e7dd; padding: 15px; border-radius: 4px; margin-bottom: 20px;'>Produto cadastrado com sucesso!</div>";
-    } catch (PDOException $e) {
-        $pdo->rollBack();
-        $mensagem = "<div style='color: #842029; background-color: #f8d7da; padding: 15px; border-radius: 4px; margin-bottom: 20px;'>Erro ao cadastrar: " . $e->getMessage() . "</div>";
+    } else {
+        $mensagem = "Preencha todos os campos obrigatórios!";
     }
 }
 
-if (isset($_GET['excluir'])) {
-    $id_produto = intval($_GET['excluir']);
 
-    try {
-        $sql_delete = "DELETE FROM produtos WHERE id = :id";
-        $stmt = $pdo->prepare($sql_delete);
-        $stmt->execute([':id' => $id_produto]);
-
-        $mensagem = "<div style='color: #0f5132; background-color: #d1e7dd; padding: 15px; border-radius: 4px; margin-bottom: 20px;'>Produto removido com sucesso!</div>";
-    } catch (PDOException $e) {
-        $mensagem = "<div style='color: #842029; background-color: #f8d7da; padding: 15px; border-radius: 4px; margin-bottom: 20px;'>Erro ao remover: " . $e->getMessage() . "</div>";
-    }
+try {
+    $stmtProd = $pdo->query("SELECT * FROM produtos ORDER BY id DESC");
+    $produtos = $stmtProd->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $produtos = [];
 }
-
-$categorias = $pdo->query("SELECT * FROM categorias ORDER BY nome ASC")->fetchAll(PDO::FETCH_ASSOC);
-$tags = $pdo->query("SELECT * FROM tags ORDER BY nome ASC")->fetchAll(PDO::FETCH_ASSOC);
-
-$sql_produtos = "SELECT p.id, p.nome, p.preco, c.nome AS categoria 
-                 FROM produtos p 
-                 INNER JOIN categorias c ON p.id_categoria = c.id 
-                 ORDER BY p.id DESC";
-$produtos = $pdo->query($sql_produtos)->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<?php include 'header.php'; ?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciamento de Produtos - Borgesville</title>
+    <style>
+ 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121214;
+            color: #e1e1e6;
+            margin: 0;
+            padding: 20px;
+        }
 
-<div class="content" style="max-width: 800px; color: #ffffff; background-color: #151515; padding: 30px; border-radius: 8px; margin: 40px auto; font-family: sans-serif;">
-    
-    <h2 style="color: #ffc107; text-align: center; margin-bottom: 25px;">Painel de Produtos (Borgesville)</h2>
-    
-    <?php echo $mensagem; ?>
+        h1, h2 {
+            color: #00b37e;
+        }
 
-    <h3 style="color: #ffffff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">Registrar Novo Produto</h3>
-    
-    <form action="cadastro_produto.php" method="POST" style="margin-bottom: 50px;">
-        <input type="hidden" name="cadastrar" value="1">
+        header {
+            background-color: #202024;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px;">Nome do Produto *</label>
-            <input type="text" name="nome" required style="width: 100%; padding: 10px; background-color: #222; border: 1px solid #444; color: #fff; border-radius: 4px;">
-        </div>
+        header a {
+            color: #00b37e;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 15px;
+        }
 
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px;">Preço (R$) *</label>
-            <input type="text" name="preco" required style="width: 100%; padding: 10px; background-color: #222; border: 1px solid #444; color: #fff; border-radius: 4px;">
-        </div>
+        header a:hover {
+            text-decoration: underline;
+        }
 
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px;">Categoria *</label>
-            <select name="id_categoria" required style="width: 100%; padding: 10px; background-color: #222; border: 1px solid #444; color: #fff; border-radius: 4px;">
-                <option value="">Selecione uma categoria</option>
-                <?php foreach ($categorias as $cat): ?>
-                    <option value="<?php echo $cat['id']; ?>"><?php echo htmlspecialchars($cat['nome']); ?></option>
-                <?php endforeach; ?>
+        .login-container {
+            background: #202024;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-width: 500px;
+            margin: 0 auto 40px auto;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #c4c4cc;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #121214;
+            border: 1px solid #29292e;
+            border-radius: 6px;
+            color: #e1e1e6;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #00b37e;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #00b37e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #00875f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #202024;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #29292e;
+        }
+
+        th {
+            background-color: #00b37e;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #29292e;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Painel de Produtos</h1>
+        <p><a href="usuarios.php">Gerenciar Usuários</a> | <a href="login.php">Sair</a></p>
+    </header>
+
+    <div class="login-container">
+        <h2>Cadastrar Novo Produto</h2>
+        
+        <?php if(!empty($mensagem)): ?>
+            <p style="color: #00b37e; font-weight: bold; margin-bottom: 15px;"><?php echo $mensagem; ?></p>
+        <?php endif; ?>
+
+        <form action="cadastro_produto.php" method="POST">
+            <label>Nome do Produto:</label>
+            <input type="text" name="nome" required>
+
+            <label>Categoria:</label>
+            <select name="categoria" required>
+                <option value="bebida">Bebida</option>
+                <option value="fone">Fone</option>
             </select>
-        </div>
 
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px;">Caminho da Imagem *</label>
-            <input type="text" name="imagem" required style="width: 100%; padding: 10px; background-color: #222; border: 1px solid #444; color: #fff; border-radius: 4px;">
-        </div>
+            <label>Preço (R$):</label>
+            <input type="text" name="preco" placeholder="Ex: 10.50" required>
 
-        <div style="margin-bottom: 15px;">
-            <label style="display: block; margin-bottom: 5px;">Descrição</label>
-            <textarea name="descricao" rows="3" style="width: 100%; padding: 10px; background-color: #222; border: 1px solid #444; color: #fff; border-radius: 4px; resize: vertical;"></textarea>
-        </div>
+            <label>Descrição:</label>
+            <textarea name="descricao" style="height: 70px;"></textarea>
 
-        <div style="margin-bottom: 20px;">
-            <label style="display: block; margin-bottom: 5px;">Tags do Produto</label>
-            <div style="display: flex; gap: 15px;">
-                <?php foreach ($tags as $tag): ?>
-                    <label style="cursor: pointer;">
-                        <input type="checkbox" name="tags[]" value="<?php echo $tag['id']; ?>"> <?php echo htmlspecialchars($tag['nome']); ?>
-                    </label>
-                <?php endforeach; ?>
-            </div>
-        </div>
+            <label>Quantidade Vendida Inicial:</label>
+            <input type="number" name="quantidade_vendida" value="0">
 
-        <button type="submit" style="width: 100%; background-color: #ffc107; color: #000; border: none; padding: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; font-size: 16px;">CADASTRAR PRODUTO</button>
-    </form>
+            <button type="submit">Cadastrar Produto</button>
+        </form>
+    </div>
 
-    <h3 style="color: #ffc107; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">Produtos Cadastrados</h3>
-
-    <?php if (empty($produtos)): ?>
-        <p style="text-align: center; opacity: 0.6;">Nenhum produto cadastrado no momento.</p>
-    <?php else: ?>
-        <table style="width: 100%; color: #fff; border-collapse: collapse;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        <h2>Produtos Cadastrados no Sistema</h2>
+        <table>
             <thead>
-                <tr style="border-bottom: 2px solid #333; text-align: left;">
-                    <th style="padding: 12px;">Nome</th>
-                    <th style="padding: 12px;">Categoria</th>
-                    <th style="padding: 12px;">Preço</th>
-                    <th style="padding: 12px; text-align: center;">Ação</th>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Qtd. Vendida</th>
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($produtos as $prod): ?>
-                    <tr style="border-bottom: 1px solid #222;">
-                        <td style="padding: 12px;"><?php echo htmlspecialchars($prod['nome']); ?></td>
-                        <td style="padding: 12px;"><?php echo htmlspecialchars($prod['categoria']); ?></td>
-                        <td style="padding: 12px;">R$ <?php echo number_format($prod['preco'], 2, ',', '.'); ?></td>
-                        <td style="padding: 12px; text-align: center;">
-                            <a href="cadastro_produto.php?excluir=<?php echo $prod['id']; ?>" 
-                               style="background-color: #dc3545; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 14px;"
-                               onclick="return confirm('Tem certeza que deseja remover este produto?');">
-                               Excluir
-                            </a>
-                        </td>
+                <?php if (count($produtos) > 0): ?>
+                    <?php foreach ($produtos as $p): ?>
+                        <tr>
+                            <td><?php echo $p['id']; ?></td>
+                            <td><?php echo htmlspecialchars($p['nome']); ?></td>
+                            <td><?php echo htmlspecialchars($p['categoria']); ?></td>
+                            <td>R$ <?php echo number_format($p['preco'], 2, ',', '.'); ?></td>
+                            <td><?php echo $p['quantidade_vendida']; ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Nenhum produto cadastrado ainda.</td>
                     </tr>
-                <?php endforeach; ?>
+                <?php endif; ?>
             </tbody>
         </table>
-    <?php endif; ?>
-
-</div>
-
+    </div>
 </body>
 </html>
