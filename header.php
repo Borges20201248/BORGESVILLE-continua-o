@@ -13,7 +13,7 @@ $pagina_atual = basename($_SERVER['PHP_SELF']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BORGESVILLE</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=25.0">
+    <link rel="stylesheet" href="style.css?v=26.0">
 </head>
 
 <body>
@@ -36,7 +36,7 @@ $pagina_atual = basename($_SERVER['PHP_SELF']);
             </button>
 
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-                <div class="navbar-nav gap-3 text-center my-3 my-lg-0">
+                <div class="navbar-nav align-items-center text-center my-3 my-lg-0" style="gap: 34px;">
                     <a class="nav-link text-white fw-semibold text-uppercase <?php echo ($pagina_atual == 'index.php') ? 'active' : ''; ?>"
                         style="font-size: 0.8rem;" href="index.php">INÍCIO</a>
                     <a class="nav-link text-white fw-semibold text-uppercase <?php echo ($pagina_atual == 'bebidas.php') ? 'active' : ''; ?>"
@@ -45,6 +45,27 @@ $pagina_atual = basename($_SERVER['PHP_SELF']);
                         style="font-size: 0.8rem;" href="fones.php">FONES</a>
                     <a class="nav-link text-white fw-semibold text-uppercase <?php echo ($pagina_atual == 'sobre.php') ? 'active' : ''; ?>"
                         style="font-size: 0.8rem;" href="sobre.php">SOBRE</a>
+
+                    <label class="search-wrap" for="buscaToggle" style="margin: 0;">
+                        <input type="checkbox" id="buscaToggle" class="search-toggle">
+                        <span class="search-icon-btn" title="Buscar produto">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                        <div class="search-panel">
+                            <form action="busca.php" method="GET">
+                                <input type="text" name="q" placeholder="Buscar produto..." autocomplete="off">
+                                <button type="submit" aria-label="Pesquisar">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="7"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </label>
                 </div>
             </div>
 
@@ -82,4 +103,4 @@ $pagina_atual = basename($_SERVER['PHP_SELF']);
         <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" viewBox="0 0 16 16">
             <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.907h.004c4.368 0 7.926-3.559 7.93-7.93a7.897 7.897 0 0 0-2.333-5.646zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.618-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z" />
         </svg>
-    </a>                                                                                             
+    </a>

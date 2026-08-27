@@ -9,7 +9,7 @@ include 'header.php';
             <p>Onde o requinte encontra a autenticidade</p>
         </div>
 
-        <div style="background: #171311; border: 1px solid rgba(198, 134, 66, 0.15); padding: 50px 40px; max-width: 1000px; margin: 0 auto 40px auto; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);">
+        <div style="background: #171311; border: 1px solid rgba(198, 134, 66, 0.15); padding: 50px 40px; max-width: 1000px; margin: 0 auto 0 auto; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);">
             <h3 style="color: #d49a5b; margin-bottom: 25px; font-size: 1.8rem; letter-spacing: 2px;">Nossa Jornada</h3>
             <p style="color: #cbbcb0; margin-bottom: 20px; font-size: 1.1rem; text-align: justify;">
                 Fundada em <strong>2026</strong>, a <strong>BORGESVILLE</strong> nasceu do desejo de selecionar e entregar o que há de melhor no mercado. Unindo em um só lugar o universo das bebidas finas e a tecnologia de alta fidelidade sonora, nossa proposta é oferecer produtos que transformam momentos simples em experiências memoráveis.
@@ -18,6 +18,11 @@ include 'header.php';
                 Não comercializamos apenas produtos; nós prezamos pela máxima qualidade. Cada garrafa de Whisky envelhecido, cada Vodka de pureza incomparável, cada Licor complexo e a precisão acústica de nossos fones de ouvido são escolhidos a dedo para garantir que você receba exatamente o melhor, com atendimento focado e dedicado exclusivamente a quem está no Paraná.
             </p>
         </div>
+
+        <svg class="waveform-divider" viewBox="0 0 1000 26" preserveAspectRatio="none" style="max-width:1000px; margin:0 auto; display:block; background-color:#1e1e1e;" aria-hidden="true">
+            <polyline points="0,13 60,13 75,4 90,22 105,8 120,18 135,13 200,13 220,2 235,24 250,13 1000,13"
+                      fill="none" stroke="#d49a5b" stroke-width="1" opacity="0.4"/>
+        </svg>
 
         <div style="background: #171311; border: 1px solid rgba(198, 134, 66, 0.15); padding: 50px 40px; max-width: 1000px; margin: 0 auto 40px auto; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);">
             <div class="row align-items-center justify-content-center g-4">

@@ -46,7 +46,7 @@ try {
     <meta charset="UTF-8">
     <title>Gerenciamento de Produtos - Borgesville</title>
     <style>
- 
+       
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #121214;
@@ -55,7 +55,7 @@ try {
             padding: 20px;
         }
 
-        h1, h2 {
+        h1, h2, h3 {
             color: #00b37e;
         }
 
