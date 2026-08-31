@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Borgesville | Destilados Nobres & Áudio de Alta Fidelidade</title>
 
-    <!-- Fontes e Bootstrap -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,12 +14,29 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
         .site-header {
             background-color: #0f0f10;
-            border-bottom: 1px solid #2a2a2e;
+            border-bottom: 2px solid #d49a5b;
             padding: 15px 0;
-            position: sticky;
+            position: fixed;
             top: 0;
+            left: 0;
+            width: 100%;
             z-index: 1000;
         }
 
@@ -124,6 +140,17 @@
         .user-link:hover {
             color: #ffffff;
         }
+
+        body {
+            padding-top: 80px; 
+        }
+
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+            }
+        }
     </style>
 </head>
 <body>
@@ -134,7 +161,6 @@
         <a href="index.php" class="brand-logo">
             Borges<span>ville</span>
         </a>
-
         
         <nav>
             <ul class="nav-links">
@@ -144,7 +170,6 @@
                 <li><a href="sobre.php">Sobre</a></li>
             </ul>
         </nav>
-
       
         <form action="busca.php" method="GET" class="search-form">
             <input type="text" name="q" placeholder="Buscar produto..." class="search-input" required>

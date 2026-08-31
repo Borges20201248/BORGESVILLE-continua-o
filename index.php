@@ -111,7 +111,7 @@ include 'header.php';
                 <p style="color: #ffffff; opacity: 0.9;">Uma breve apresentação do padrão de excelência do nosso acervo atual.</p>
             </div>
 
-            <div class="produtos-wrapper">
+            <div class="produtos-wrapper" style="justify-content: space-between; display: flex; gap: 20px; flex-wrap: wrap;">
                 <div class="product-card card-corners" style="flex: 1; min-width: 280px; max-width: 49% !important; height: auto; min-height: 380px;">
                     <div class="product-image-wrapper" style="height: 260px !important; padding: 0; overflow: hidden; background: none; border: none;">
                         <img src="img/whisky 6.jpg" alt="Ballantine's Finest" style="width: 100%; height: 100%; object-fit: contain; background-color: #151515; border-radius: 4px;">
