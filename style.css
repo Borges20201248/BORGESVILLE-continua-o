@@ -14,7 +14,7 @@ body {
     background-color: #1e1e1e;
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
-    padding-top: 70px; 
+    padding-top: 70px;
     margin: 0;
     -webkit-font-smoothing: antialiased;
 }
@@ -321,27 +321,6 @@ body {
     margin-top: 5px;
 }
 
-.fones-container .produtos-wrapper {
-    display: flex;
-    justify-content: space-between;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.fones-container .product-card {
-    flex: 1;
-    min-width: 280px;
-    max-width: 32% !important;
-    height: auto;
-    min-height: 380px;
-}
-
-.fones-container .product-image-wrapper {
-    height: 260px !important;
-    font-size: 1.1rem;
-    letter-spacing: 1px;
-}
-
 .faq-item {
     background: #151515;
     border-left: 3px solid #d49a5b;
@@ -366,7 +345,7 @@ body {
     height: 60vh;
     min-height: 450px;
     background-color: #151515;
-    margin-top: 0; 
+    margin-top: 0;
     margin-bottom: 0;
     overflow: hidden;
     display: flex;
@@ -660,9 +639,6 @@ body {
 }
 
 @media (max-width: 992px) {
-    .fones-container .product-card {
-        max-width: 48% !important;
-    }
     .hero-content {
         flex-direction: column;
         text-align: center;
@@ -687,12 +663,6 @@ body {
     .hero-buttons { flex-direction: column; }
     .header-left { margin-right: 20px; }
     .search-panel { right: -60px; }
-}
-
-@media (max-width: 576px) {
-    .fones-container .product-card {
-        max-width: 100% !important;
-    }
 }
 
 @media (max-width: 550px) {

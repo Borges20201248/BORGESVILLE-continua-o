@@ -14,49 +14,37 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-    
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            background-color: #1e1e1e;
-            color: #ffffff;
-            font-family: 'Montserrat', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
         .site-header {
             background-color: #0f0f10;
-            border-bottom: 2px solid #d49a5b;
+            border-bottom: 1px solid #2a2a2e;
             padding: 15px 0;
-            position: fixed;
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
             z-index: 1000;
         }
 
         .header-container {
-            max-width: 1350px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 0 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            gap: 15px;
+            flex-wrap: nowrap;
         }
 
         .brand-logo {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #ffffff;
             text-decoration: none;
             letter-spacing: 2px;
             text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
         }
 
         .brand-logo span {
@@ -66,20 +54,22 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 25px;
             list-style: none;
             margin: 0;
             padding: 0;
+            flex-shrink: 0;
         }
 
         .nav-links a {
             color: #b0b0b0;
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 600;
             letter-spacing: 1px;
             text-transform: uppercase;
             transition: color 0.3s ease;
+            white-space: nowrap;
         }
 
         .nav-links a:hover,
@@ -94,25 +84,30 @@
             border: 1px solid #2a2a2e;
             border-radius: 4px;
             overflow: hidden;
+            flex: 1;
+            max-width: 320px;
+            min-width: 140px;
         }
 
         .search-input {
             background: transparent;
             border: none;
-            padding: 8px 12px;
+            padding: 7px 10px;
             color: #ffffff;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             outline: none;
-            width: 180px;
+            width: 100%;
+            min-width: 60px;
         }
 
         .search-btn {
             background: transparent;
             border: none;
             color: #d49a5b;
-            padding: 8px 12px;
+            padding: 7px 12px;
             cursor: pointer;
             transition: color 0.3s ease;
+            flex-shrink: 0;
         }
 
         .search-btn:hover {
@@ -122,33 +117,36 @@
         .user-actions {
             display: flex;
             align-items: center;
-            gap: 20px;
+            flex-shrink: 0;
         }
 
         .user-link {
             color: #d49a5b;
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             letter-spacing: 1px;
             text-transform: uppercase;
             display: flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         .user-link:hover {
             color: #ffffff;
         }
 
-        body {
-            padding-top: 80px; 
-        }
-
-        
-        @media (max-width: 768px) {
+        @media (max-width: 1100px) {
+            .header-container {
+                gap: 10px;
+                padding: 0 15px;
+            }
             .nav-links {
-                display: none; 
+                gap: 15px;
+            }
+            .search-form {
+                max-width: 220px;
             }
         }
     </style>
@@ -157,20 +155,18 @@
 
 <header class="site-header">
     <div class="header-container">
-        
         <a href="index.php" class="brand-logo">
             Borges<span>ville</span>
         </a>
-        
+
         <nav>
             <ul class="nav-links">
                 <li><a href="index.php">Início</a></li>
                 <li><a href="bebidas.php">Bebidas</a></li>
-                <li><a href="fones.php">Fones</a></li>
                 <li><a href="sobre.php">Sobre</a></li>
             </ul>
         </nav>
-      
+
         <form action="busca.php" method="GET" class="search-form">
             <input type="text" name="q" placeholder="Buscar produto..." class="search-input" required>
             <button type="submit" class="search-btn" aria-label="Buscar">
