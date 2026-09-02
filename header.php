@@ -14,13 +14,22 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+        body {
+            margin: 0 !important;
+            padding-top: 70px !important;
+        }
+
         .site-header {
             background-color: #0f0f10;
             border-bottom: 1px solid #2a2a2e;
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
+            padding: 12px 0;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
             z-index: 1000;
+            margin: 0 !important;
         }
 
         .header-container {
@@ -181,3 +190,6 @@
         </div>
     </div>
 </header>
+
+</body>
+</html>
