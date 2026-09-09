@@ -4,23 +4,20 @@ require_once 'funcoes.php';
 include 'header.php';
 
 try {
-    $whiskys = processarEFiltrarProdutos($pdo, 5);
-    $vodkas  = processarEFiltrarProdutos($pdo, 6);
-    $licores = processarEFiltrarProdutos($pdo, 7);
+    $whiskys = processarEFiltrarProdutos($pdo, 'whiskys');
+    $vodkas  = processarEFiltrarProdutos($pdo, 'vodkas');
+    $licores = processarEFiltrarProdutos($pdo, 'licores');
 } catch (PDOException $e) {
     die("Erro ao buscar dados: " . $e->getMessage());
 }
 
 function renderEstoqueBadge($prod) {
-    $qtd = isset($prod['quantidade']) ? (int) $prod['quantidade'] : null;
+    $qtd = isset($prod['quantidade_vendida']) ? (int) $prod['quantidade_vendida'] : null;
     if ($qtd === null) {
         return '';
     }
-    if ($qtd <= 0) {
-        return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(220,53,69,0.15); color:#ff8a93; border:1px solid rgba(220,53,69,0.4);">Esgotado</span>';
-    }
     if ($qtd <= 5) {
-        return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(212,154,91,0.15); color:#d49a5b; border:1px solid rgba(212,154,91,0.4);">Últimas ' . $qtd . ' unidades</span>';
+        return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(212,154,91,0.15); color:#d49a5b; border:1px solid rgba(212,154,91,0.4);">Destaque de Vendas</span>';
     }
     return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(40,167,69,0.12); color:#7dd996; border:1px solid rgba(40,167,69,0.35);">Em estoque</span>';
 }
@@ -76,12 +73,10 @@ function renderEstoqueBadge($prod) {
             <?php else: ?>
                 <?php foreach ($whiskys as $prod): ?>
                     <div class="product-card">
-                        <div class="product-image-wrapper" style="height: 300px !important; padding: 0; overflow: hidden; background: none; border: none;">
-                            <img src="<?php echo htmlspecialchars($prod['imagem']); ?>" alt="<?php echo htmlspecialchars($prod['nome']); ?>" style="width: 100%; height: 100%; object-fit: contain; background-color: #151515; border-radius: 4px;">
-                        </div>
-                        <div class="product-info">
-                            <div class="product-title"><?php echo htmlspecialchars($prod['nome']); ?></div>
-                            <div class="product-price"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
+                        <div class="product-info" style="padding: 20px;">
+                            <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
+                            <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
+                            <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
                             <?php echo renderEstoqueBadge($prod); ?>
                         </div>
                     </div>
@@ -109,12 +104,10 @@ function renderEstoqueBadge($prod) {
             <?php else: ?>
                 <?php foreach ($vodkas as $prod): ?>
                     <div class="product-card">
-                        <div class="product-image-wrapper" style="height: 300px !important; padding: 0; overflow: hidden; background: none; border: none;">
-                            <img src="<?php echo htmlspecialchars($prod['imagem']); ?>" alt="<?php echo htmlspecialchars($prod['nome']); ?>" style="width: 100%; height: 100%; object-fit: contain; background-color: #151515; border-radius: 4px;">
-                        </div>
-                        <div class="product-info">
-                            <div class="product-title"><?php echo htmlspecialchars($prod['nome']); ?></div>
-                            <div class="product-price"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
+                        <div class="product-info" style="padding: 20px;">
+                            <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
+                            <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
+                            <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
                             <?php echo renderEstoqueBadge($prod); ?>
                         </div>
                     </div>
@@ -142,12 +135,10 @@ function renderEstoqueBadge($prod) {
             <?php else: ?>
                 <?php foreach ($licores as $prod): ?>
                     <div class="product-card">
-                        <div class="product-image-wrapper" style="height: 300px !important; padding: 0; overflow: hidden; background: none; border: none;">
-                            <img src="<?php echo htmlspecialchars($prod['imagem']); ?>" alt="<?php echo htmlspecialchars($prod['nome']); ?>" style="width: 100%; height: 100%; object-fit: contain; background-color: #151515; border-radius: 4px;">
-                        </div>
-                        <div class="product-info">
-                            <div class="product-title"><?php echo htmlspecialchars($prod['nome']); ?></div>
-                            <div class="product-price"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
+                        <div class="product-info" style="padding: 20px;">
+                            <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
+                            <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
+                            <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
                             <?php echo renderEstoqueBadge($prod); ?>
                         </div>
                     </div>
