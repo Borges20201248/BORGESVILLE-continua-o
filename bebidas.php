@@ -12,14 +12,13 @@ try {
 }
 
 function renderEstoqueBadge($prod) {
-    $qtd = isset($prod['quantidade_vendida']) ? (int) $prod['quantidade_vendida'] : null;
-    if ($qtd === null) {
-        return '';
+    $qtd = isset($prod['quantidade_estoque']) ? (int) $prod['quantidade_estoque'] : 0;
+    
+    if ($qtd <= 0) {
+        return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(220,53,69,0.12); color:#ff8a93; border:1px solid rgba(220,53,69,0.4);">Sem estoque</span>';
     }
-    if ($qtd <= 5) {
-        return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(212,154,91,0.15); color:#d49a5b; border:1px solid rgba(212,154,91,0.4);">Destaque de Vendas</span>';
-    }
-    return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(40,167,69,0.12); color:#7dd996; border:1px solid rgba(40,167,69,0.35);">Em estoque</span>';
+    
+    return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(40,167,69,0.12); color:#7dd996; border:1px solid rgba(40,167,69,0.35);">Em estoque (' . $qtd . ')</span>';
 }
 ?>
 

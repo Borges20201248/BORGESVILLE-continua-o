@@ -32,37 +32,36 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $categoria = trim($_POST['categoria']);
     $preco = str_replace(',', '.', trim($_POST['preco']));
     $descricao = trim($_POST['descricao']);
-    $quantidade = intval($_POST['quantidade_vendida']);
+    $estoque = intval($_POST['quantidade_estoque']);
 
     if (!empty($nome) && !empty($categoria) && !empty($preco) && is_numeric($preco) && $preco >= 0) {
         try {
             if ($id_produto > 0) {
               
-                $stmt = $pdo->prepare("UPDATE produtos SET nome = :nome, categoria = :categoria, preco = :preco, descricao = :descricao, quantidade_vendida = :quantidade WHERE id = :id");
+                $stmt = $pdo->prepare("UPDATE produtos SET nome = :nome, categoria = :categoria, preco = :preco, descricao = :descricao, quantidade_estoque = :estoque WHERE id = :id");
                 $stmt->execute([
                     'nome' => $nome,
                     'categoria' => $categoria,
                     'preco' => $preco,
                     'descricao' => $descricao,
-                    'quantidade' => $quantidade,
+                    'estoque' => $estoque,
                     'id' => $id_produto
                 ]);
                 $mensagem = "Produto atualizado com sucesso!";
             } else {
-             
-                $stmt = $pdo->prepare("INSERT INTO produtos (nome, categoria, preco, descricao, quantidade_vendida) VALUES (:nome, :categoria, :preco, :descricao, :quantidade)");
+              
+                $stmt = $pdo->prepare("INSERT INTO produtos (nome, categoria, preco, descricao, quantidade_estoque) VALUES (:nome, :categoria, :preco, :descricao, :estoque)");
                 $stmt->execute([
                     'nome' => $nome,
                     'categoria' => $categoria,
                     'preco' => $preco,
                     'descricao' => $descricao,
-                    'quantidade' => $quantidade
+                    'estoque' => $estoque
                 ]);
                 $mensagem = "Produto cadastrado com sucesso!";
             }
             $tipo_mensagem = "sucesso";
-         
-            $id_edicao = 0;
+            $id_edicao = 0; 
         } catch (PDOException $e) {
             $mensagem = "Erro ao salvar: " . $e->getMessage();
             $tipo_mensagem = "erro";
@@ -83,7 +82,6 @@ if ($id_edicao > 0) {
         $produto_edicao = null;
     }
 }
-
 
 if (isset($_GET['msg']) && $_GET['msg'] === 'removido') {
     $mensagem = "Produto removido com sucesso!";
@@ -125,7 +123,7 @@ if ($tipo_mensagem === 'erro') {
         <?php endif; ?>
 
         <form action="cadastro_produto.php" method="POST">
-        
+            
             <input type="hidden" name="id_produto" value="<?php echo $produto_edicao ? $produto_edicao['id'] : 0; ?>">
 
             <div class="input-group" style="margin-bottom: 18px;">
@@ -154,8 +152,8 @@ if ($tipo_mensagem === 'erro') {
             </div>
 
             <div class="input-group" style="margin-bottom: 26px;">
-                <label>Quantidade Vendida</label>
-                <input type="number" name="quantidade_vendida" value="<?php echo htmlspecialchars($produto_edicao['quantidade_vendida'] ?? '0'); ?>" min="0">
+                <label>Quantidade em Estoque</label>
+                <input type="number" name="quantidade_estoque" value="<?php echo htmlspecialchars($produto_edicao['quantidade_estoque'] ?? '10'); ?>" min="0" required>
             </div>
 
             <div style="display: flex; gap: 10px;">
@@ -180,7 +178,7 @@ if ($tipo_mensagem === 'erro') {
                             <th style="padding: 12px; color: #d49a5b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Nome</th>
                             <th style="padding: 12px; color: #d49a5b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Categoria</th>
                             <th style="padding: 12px; color: #d49a5b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Preço</th>
-                            <th style="padding: 12px; color: #d49a5b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Qtd. Vendida</th>
+                            <th style="padding: 12px; color: #d49a5b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Estoque</th>
                             <th style="padding: 12px; color: #d49a5b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Ações</th>
                         </tr>
                     </thead>
@@ -194,7 +192,7 @@ if ($tipo_mensagem === 'erro') {
                                     </span>
                                 </td>
                                 <td style="padding: 12px; color: #d49a5b; font-weight: 700;">R$ <?php echo number_format((float) ($p['preco'] ?? 0), 2, ',', '.'); ?></td>
-                                <td style="padding: 12px; text-align: center;"><?php echo (int) ($p['quantidade_vendida'] ?? 0); ?></td>
+                                <td style="padding: 12px; text-align: center;"><?php echo (int) ($p['quantidade_estoque'] ?? 0); ?></td>
                                 <td style="padding: 12px; text-align: center;">
                                     <a href="cadastro_produto.php?editar=<?php echo $p['id']; ?>" style="color: #d49a5b; text-decoration: none; font-weight: 600; margin-right: 15px; font-size: 0.85rem;">Editar</a>
                                     <a href="cadastro_produto.php?excluir=<?php echo $p['id']; ?>" onclick="return confirm('Tem certeza que deseja excluir este produto?');" style="color: #ff8a93; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Excluir</a>
