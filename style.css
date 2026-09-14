@@ -646,6 +646,65 @@ body {
     background-color: #f1b374;
 }
 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #2d2d2d;
+    margin-top: 20px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(212, 154, 91, 0.1);
+}
+
+th, td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(212, 154, 91, 0.15);
+    text-align: left;
+    color: #ffffff;
+    font-size: 0.85rem;
+}
+
+th {
+    background-color: #1a1a1a;
+    color: #d49a5b;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #d49a5b;
+}
+
+tr:hover {
+    background-color: rgba(212, 154, 91, 0.03);
+}
+
+.status-esgotado {
+    color: #e74c3c;
+    font-weight: 700;
+    background-color: rgba(231, 76, 60, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.status-critico {
+    color: #f39c12;
+    font-weight: 700;
+    background-color: rgba(243, 156, 18, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.status-disponivel {
+    color: #2ecc71;
+    font-weight: 700;
+    background-color: rgba(46, 204, 113, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
 @media (max-width: 992px) {
     .hero-content {
         flex-direction: column;

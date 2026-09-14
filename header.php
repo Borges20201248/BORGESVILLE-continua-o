@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    
+
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -126,6 +131,7 @@
         .user-actions {
             display: flex;
             align-items: center;
+            gap: 15px;
             flex-shrink: 0;
         }
 
@@ -144,6 +150,40 @@
 
         .user-link:hover {
             color: #ffffff;
+        }
+
+        .admin-btn {
+            background-color: #d49a5b;
+            color: #0f0f10;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .admin-btn:hover {
+            background-color: #ffffff;
+            color: #0f0f10;
+        }
+
+        .logout-link {
+            color: #ff8a93;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .logout-link:hover {
+            color: #ff5c6c;
         }
 
         @media (max-width: 1100px) {
@@ -184,12 +224,23 @@
         </form>
 
         <div class="user-actions">
-            <a href="login.php" class="user-link">
-                <i class="bi bi-person"></i> Login / Registro
-            </a>
+            <?php if (isset($_SESSION['usuario_logado']) && $_SESSION['usuario_logado'] === true): ?>
+                <span class="user-link">
+                    <i class="bi bi-person-check"></i> Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome']); ?>
+                </span>
+
+                <?php if (isset($_SESSION['nivel']) && $_SESSION['nivel'] === 'admin'): ?>
+                    <a href="cadastro_produto.php" class="admin-btn">
+                        <i class="bi bi-plus-circle"></i> Cadastrar Produto
+                    </a>
+                <?php endif; ?>
+
+                <a href="logout.php" class="logout-link">Sair</a>
+            <?php else: ?>
+                <a href="login.php" class="user-link">
+                    <i class="bi bi-person"></i> Login / Registro
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 </header>
-
-</body>
-</html>

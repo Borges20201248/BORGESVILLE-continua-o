@@ -59,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btn_login'])) {
             $_SESSION['usuario_logado'] = true;
             $_SESSION['usuario_id'] = $usuario['id'];
             $_SESSION['usuario_nome'] = $usuario['nome'];
+            $_SESSION['nivel'] = $usuario['nivel'];
 
             header("Location: index.php");
             exit();
