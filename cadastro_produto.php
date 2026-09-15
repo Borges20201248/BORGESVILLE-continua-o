@@ -31,11 +31,11 @@ if (isset($_GET['excluir'])) {
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $id_produto = isset($_POST['id_produto']) ? intval($_POST['id_produto']) : 0;
-    $nome = trim($_POST['nome']);
-    $categoria = trim($_POST['categoria']);
-    $preco = str_replace(',', '.', trim($_POST['preco']));
-    $descricao = trim($_POST['descricao']);
-    $quantidade_vendida = intval($_POST['quantidade_vendida']);
+    $nome = isset($_POST['nome']) ? trim($_POST['nome']) : '';
+    $categoria = isset($_POST['categoria']) ? trim($_POST['categoria']) : '';
+    $preco = isset($_POST['preco']) ? str_replace(',', '.', trim($_POST['preco'])) : '';
+    $descricao = isset($_POST['descricao']) ? trim($_POST['descricao']) : '';
+    $quantidade_vendida = isset($_POST['quantidade_vendida']) ? intval($_POST['quantidade_vendida']) : 0;
     $imagem_nome = isset($_POST['imagem']) ? trim($_POST['imagem']) : null;
     if ($imagem_nome === '') {
         $imagem_nome = null;
@@ -250,29 +250,9 @@ if ($tipo_mensagem === 'erro') {
             </div>
 
             <div class="input-group" style="margin-bottom: 26px;">
-                <label>Selecionar Imagem da Pasta (uploads/)</label>
-                <select name="imagem" style="width: 100%; background-color: #1e1e1e; border: 1px solid rgba(212, 154, 91, 0.4); color: #fff; padding: 12px 15px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">
-                    <option value="">Nenhuma imagem</option>
-                    <?php
-                    $pasta = "uploads/";
-                    if (is_dir($pasta)) {
-                        $arquivos = scandir($pasta);
-                        $imagem_atual = $produto_edicao['imagem'] ?? '';
-                        foreach ($arquivos as $arquivo) {
-                            if ($arquivo !== '.' && $arquivo !== '..') {
-                                $ext = strtolower(pathinfo($arquivo, PATHINFO_EXTENSION));
-                                if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
-                                    $selecionado = ($imagem_atual === $arquivo) ? 'selected' : '';
-                                    echo "<option value=\"$arquivo\" $selecionado>$arquivo</option>";
-                                }
-                            }
-                        }
-                    }
-                    ?>
-                </select>
-                <?php if (!empty($produto_edicao['imagem'])): ?>
-                    <small style="color: #d49a5b; display: block; margin-top: 5px;">Imagem atual salva: <?= htmlspecialchars($produto_edicao['imagem']); ?></small>
-                <?php endif; ?>
+                <label for="imagem">Nome do Arquivo de Imagem (ex: whisky.jpg)</label>
+                <input type="text" id="imagem" name="imagem" placeholder="Ex: whisky.jpg" value="<?php echo htmlspecialchars($produto_edicao['imagem'] ?? ''); ?>" style="width: 100%; background-color: #1e1e1e; border: 1px solid rgba(212, 154, 91, 0.4); color: #fff; padding: 12px 15px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;">
+                <small style="color: #aaa; display: block; margin-top: 5px;">Certifique-se de que a imagem esteja salva na pasta <code>uploads/</code> do projeto.</small>
             </div>
 
             <div style="display: flex; gap: 10px;">
@@ -356,8 +336,8 @@ if ($tipo_mensagem === 'erro') {
                                     <?php endif; ?>
                                 </td>
                                 <td style="font-weight: 600;"><?php echo htmlspecialchars($p['nome'] ?? ''); ?></td>
-                                <td>
-                                    <span style="background: rgba(212,154,91,0.12); color: #d49a5b; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
+                                <td style="text-transform: uppercase;">
+                                    <span style="background: rgba(212,154,91,0.12); color: #d49a5b; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;">
                                         <?php echo htmlspecialchars($p['categoria'] ?? ''); ?>
                                     </span>
                                 </td>
@@ -366,7 +346,7 @@ if ($tipo_mensagem === 'erro') {
                                 <td style="text-align: center;">
                                     <a href="cadastro_produto.php?editar=<?php echo $p['id']; ?>" style="color: #d49a5b; text-decoration: none; font-weight: 600; margin-right: 15px; font-size: 0.85rem;">Editar</a>
                                     <a href="cadastro_produto.php?excluir=<?php echo $p['id']; ?>" onclick="return confirm('Tem certeza que deseja excluir este produto?');" style="color: #ff8a93; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Excluir</a>
-                        </td>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

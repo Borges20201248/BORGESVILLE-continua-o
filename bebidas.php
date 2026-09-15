@@ -12,7 +12,18 @@ try {
 }
 
 function renderEstoqueBadge($prod) {
-    $qtd = isset($prod['quantidade_estoque']) ? (int) $prod['quantidade_estoque'] : 0;
+    $qtd = 0;
+    if (isset($prod['quantidade_estoque'])) {
+        $qtd = (int) $prod['quantidade_estoque'];
+    } elseif (isset($prod['estoque'])) {
+        $qtd = (int) $prod['estoque'];
+    } elseif (isset($prod['quantidade'])) {
+        $qtd = (int) $prod['quantidade'];
+    } elseif (isset($prod['qtd'])) {
+        $qtd = (int) $prod['qtd'];
+    } else {
+        $qtd = 10;
+    }
     
     if ($qtd <= 0) {
         return '<span style="display:inline-block; margin-top:6px; padding:3px 10px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border-radius:20px; background: rgba(220,53,69,0.12); color:#ff8a93; border:1px solid rgba(220,53,69,0.4);">Sem estoque</span>';
@@ -53,7 +64,7 @@ function renderEstoqueBadge($prod) {
 
 <svg class="waveform-divider" viewBox="0 0 1150 26" preserveAspectRatio="none" aria-hidden="true">
     <polyline points="0,13 60,13 75,4 90,22 105,8 120,18 135,13 200,13 220,2 235,24 250,13 1150,13"
-              fill="none" stroke="#d49a5b" stroke-width="1" opacity="0.4"/>
+             fill="none" stroke="#d49a5b" stroke-width="1" opacity="0.4"/>
 </svg>
 
 <div class="content">
@@ -71,12 +82,23 @@ function renderEstoqueBadge($prod) {
                 <p style="color: #ffffff; opacity: 0.7;">Nenhum whisky cadastrado no momento.</p>
             <?php else: ?>
                 <?php foreach ($whiskys as $prod): ?>
-                    <div class="product-card">
-                        <div class="product-info" style="padding: 20px;">
-                            <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
-                            <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
-                            <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
-                            <?php echo renderEstoqueBadge($prod); ?>
+                    <div class="product-card" style="display: flex; flex-direction: column; overflow: hidden;">
+                        <div style="width: 100%; height: 200px; background: #111; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(212,154,91,0.15);">
+                            <?php if (!empty($prod['imagem'])): ?>
+                                <img src="uploads/<?php echo htmlspecialchars($prod['imagem']); ?>" alt="<?php echo htmlspecialchars($prod['nome']); ?>" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            <?php else: ?>
+                                <span style="color: #555; font-size: 0.8rem; font-style: italic;">Sem imagem</span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="product-info" style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
+                                <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
+                            </div>
+                            <div>
+                                <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
+                                <?php echo renderEstoqueBadge($prod); ?>
+                            </div>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -86,7 +108,7 @@ function renderEstoqueBadge($prod) {
 
     <svg class="waveform-divider" viewBox="0 0 1150 26" preserveAspectRatio="none" aria-hidden="true" style="margin-bottom: 40px; background-color:#1e1e1e;">
         <polyline points="0,13 60,13 75,4 90,22 105,8 120,18 135,13 200,13 220,2 235,24 250,13 1150,13"
-                  fill="none" stroke="#d49a5b" stroke-width="1" opacity="0.4"/>
+                 fill="none" stroke="#d49a5b" stroke-width="1" opacity="0.4"/>
     </svg>
 
     <div id="cat-vodka" class="secao-container" style="margin-bottom: 40px; scroll-margin-top: 90px;">
@@ -102,12 +124,23 @@ function renderEstoqueBadge($prod) {
                 <p style="color: #ffffff; opacity: 0.7;">Nenhuma vodka cadastrada no momento.</p>
             <?php else: ?>
                 <?php foreach ($vodkas as $prod): ?>
-                    <div class="product-card">
-                        <div class="product-info" style="padding: 20px;">
-                            <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
-                            <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
-                            <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
-                            <?php echo renderEstoqueBadge($prod); ?>
+                    <div class="product-card" style="display: flex; flex-direction: column; overflow: hidden;">
+                        <div style="width: 100%; height: 200px; background: #111; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(212,154,91,0.15);">
+                            <?php if (!empty($prod['imagem'])): ?>
+                                <img src="uploads/<?php echo htmlspecialchars($prod['imagem']); ?>" alt="<?php echo htmlspecialchars($prod['nome']); ?>" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            <?php else: ?>
+                                <span style="color: #555; font-size: 0.8rem; font-style: italic;">Sem imagem</span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="product-info" style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
+                                <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
+                            </div>
+                            <div>
+                                <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
+                                <?php echo renderEstoqueBadge($prod); ?>
+                            </div>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -117,7 +150,7 @@ function renderEstoqueBadge($prod) {
 
     <svg class="waveform-divider" viewBox="0 0 1150 26" preserveAspectRatio="none" aria-hidden="true" style="margin-bottom: 40px; background-color:#1e1e1e;">
         <polyline points="0,13 60,13 75,4 90,22 105,8 120,18 135,13 200,13 220,2 235,24 250,13 1150,13"
-                  fill="none" stroke="#d49a5b" stroke-width="1" opacity="0.4"/>
+                 fill="none" stroke="#d49a5b" stroke-width="1" opacity="0.4"/>
     </svg>
 
     <div id="cat-licor" class="secao-container" style="margin-bottom: 40px; scroll-margin-top: 90px;">
@@ -133,12 +166,23 @@ function renderEstoqueBadge($prod) {
                 <p style="color: #ffffff; opacity: 0.7;">Nenhum licor cadastrado no momento.</p>
             <?php else: ?>
                 <?php foreach ($licores as $prod): ?>
-                    <div class="product-card">
-                        <div class="product-info" style="padding: 20px;">
-                            <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
-                            <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
-                            <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
-                            <?php echo renderEstoqueBadge($prod); ?>
+                    <div class="product-card" style="display: flex; flex-direction: column; overflow: hidden;">
+                        <div style="width: 100%; height: 200px; background: #111; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(212,154,91,0.15);">
+                            <?php if (!empty($prod['imagem'])): ?>
+                                <img src="uploads/<?php echo htmlspecialchars($prod['imagem']); ?>" alt="<?php echo htmlspecialchars($prod['nome']); ?>" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            <?php else: ?>
+                                <span style="color: #555; font-size: 0.8rem; font-style: italic;">Sem imagem</span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="product-info" style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <div class="product-title" style="font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 8px;"><?php echo htmlspecialchars($prod['nome']); ?></div>
+                                <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 12px;"><?php echo htmlspecialchars($prod['descricao']); ?></p>
+                            </div>
+                            <div>
+                                <div class="product-price" style="color: #d49a5b; font-size: 1.2rem; font-weight: bold;"><?php echo 'R$ ' . number_format($prod['preco'], 2, ',', '.'); ?></div>
+                                <?php echo renderEstoqueBadge($prod); ?>
+                            </div>
                         </div>
                     </div>
                 <?php endforeach; ?>

@@ -217,13 +217,13 @@ if (session_status() === PHP_SESSION_NONE) {
         </nav>
 
         <form action="busca.php" method="GET" class="search-form">
-            <input type="text" name="q" placeholder="Buscar produto..." class="search-input" required>
+            <input type="text" name="q" placeholder="Buscar produto..." class="search-input" value="<?php echo isset($_GET['q']) ? htmlspecialchars($_GET['q']) : ''; ?>" required>
             <button type="submit" class="search-btn" aria-label="Buscar">
                 <i class="bi bi-search"></i>
             </button>
         </form>
 
-        <div class="user-actions">
+        <div class="user-actions" id="user-actions-container">
             <?php if (isset($_SESSION['usuario_logado']) && $_SESSION['usuario_logado'] === true): ?>
                 <span class="user-link">
                     <i class="bi bi-person-check"></i> Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome']); ?>

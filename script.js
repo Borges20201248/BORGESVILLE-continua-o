@@ -30,8 +30,6 @@ function switchTab(type) {
     }
 }
 
-
- 
 async function processarDadosBorgesville() {
     try {
         const resposta = await fetch('api_produtos.php');
@@ -59,9 +57,10 @@ async function processarDadosBorgesville() {
             statusEstoque: p.quantidade_estoque > 0 ? 'Disponível' : 'Esgotado'
         }));
 
-        console.log("Faturamento:", faturamentoTotal);
-        console.log("Whiskies:", whiskies.length);
-        console.log("Estoque Crítico:", estoqueCritico.length);
+        console.log("Faturamento Total do Estoque:", faturamentoTotal);
+        console.log("Total de Whiskies:", whiskies.length);
+        console.log("Produtos com Estoque Crítico:", estoqueCritico.length);
+        console.log("Produtos Formatados:", produtosFormatados);
 
     } catch (erro) {
         console.error("Erro no processamento:", erro);
